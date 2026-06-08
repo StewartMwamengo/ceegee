@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CeeGee — East Africa's Cultural Infrastructure</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;700;800&family=Syne+Mono&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --black: #1A0F0A;
+    --off-black: #F5F0EA;
+    --dark: #EDE6DC;
+    --card-bg: #E8DFD2;
+    --border: rgba(107,63,42,0.12);
+    --border-bright: rgba(107,63,42,0.25);
+    --gold: #A0522D;
+    --gold-light: #C4622D;
+    --gold-dim: rgba(160,82,45,0.1);
+    --terracotta: #C4622D;
+    --terracotta-dim: rgba(196,98,45,0.12);
+    --sandstone: #8B5E3C;
+    --wheat: #6B3F2A;
+    --sienna: #4A2010;
+    --cream: #2C1A0E;
+    --cream-dim: rgba(44,26,14,0.6);
+    --white: #F5F0EA;
+    --muted: rgba(44,26,14,0.38);
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-body: 'Syne', sans-serif;
+    --font-mono: 'Syne Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: #F5F0EA;
+    color: var(--cream);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--terracotta);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease, width 0.2s, height 0.2s;
+    transform: translate(-50%, -50%);
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.3s ease;
+    transform: translate(-50%, -50%);
+    opacity: 0.5;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 3rem;
+    background: linear-gradient(to bottom, rgba(8,8,6,0.97), transparent);
+    backdrop-filter: blur(2px);
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+  }
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: #C8902A; }
+  .nav-cta {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #F5F0EA;
+    background: var(--terracotta);
+    padding: 0.6rem 1.4rem;
+    text-decoration: none;
+    transition: background 0.3s;
+  }
+  .nav-cta:hover { background: var(--sienna); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 3rem 5rem;
+    position: relative;
+    overflow: hidden;
+    background: #080806;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 70% 30%, rgba(196,98,45,0.06) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(139,58,30,0.04) 0%, transparent 60%);
+  }
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(212,168,83,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(212,168,83,0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+  /* The script identity — mimics the chakulagang logo aesthetic */
+  .hero-script {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(4rem, 10vw, 9rem);
+    color: #C8902A;
+    white-space: nowrap;
+    opacity: 0.13;
+    pointer-events: none;
+    letter-spacing: 0.02em;
+    user-select: none;
+  }
+  .hero-identity {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+  .hero-identity-script {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(3.5rem, 9vw, 8rem);
+    color: #C8902A;
+    line-height: 1;
+    letter-spacing: 0.02em;
+  }
+  .hero-identity-sub {
+    font-family: 'Syne Mono', monospace;
+    font-size: clamp(0.55rem, 1.2vw, 0.75rem);
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: rgba(200,144,42,0.55);
+  }
+  .hero-identity-line {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #C8902A, transparent);
+    opacity: 0.5;
+  }
+  .hero-tag {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: #C8902A;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-tag::before {
+    content: '';
+    display: inline-block;
+    width: 40px;
+    height: 1px;
+    background: #C8902A;
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(5rem, 13vw, 14rem);
+    line-height: 0.88;
+    letter-spacing: 0.02em;
+    color: #F2E4CE;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-title .outline {
+    -webkit-text-stroke: 1px rgba(242,228,206,0.2);
+    color: transparent;
+  }
+  .hero-title .gold { color: #C8902A; }
+  .hero-sub {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-top: 2.5rem;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-desc {
+    max-width: 420px;
+    font-size: 1rem;
+    color: var(--cream-dim);
+    line-height: 1.7;
+  }
+  .hero-stat-row {
+    display: flex;
+    gap: 3rem;
+  }
+  .hero-stat {
+    text-align: right;
+  }
+  .hero-stat-num {
+    font-family: var(--font-display);
+    font-size: 2.8rem;
+    color: var(--wheat);
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.25rem;
+  }
+  .scroll-indicator {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    z-index: 1;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, var(--sandstone), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.1); }
+  }
+  .scroll-text {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    writing-mode: vertical-lr;
+  }
+
+  /* MARQUEE */
+  .marquee-section {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 1.2rem 0;
+    overflow: hidden;
+    background: #2C1A0E;
+    position: relative;
+  }
+  .marquee-track {
+    display: flex;
+    gap: 0;
+    width: max-content;
+    animation: marqueeScroll 25s linear infinite;
+  }
+  .marquee-item {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    letter-spacing: 0.15em;
+    color: rgba(245,240,234,0.5);
+    white-space: nowrap;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+  .marquee-item .dot {
+    width: 5px; height: 5px;
+    background: var(--terracotta);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  @keyframes marqueeScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 7rem 3rem;
+  }
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border-bright);
+    max-width: 60px;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 6vw, 6rem);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    margin-bottom: 2rem;
+  }
+
+  /* MISSION */
+  #mission {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+    background: #EDE6DC;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 4rem);
+    line-height: 1.05;
+    color: var(--cream);
+  }
+  .mission-quote .highlight { color: var(--terracotta); }
+  .mission-body {
+    color: var(--cream-dim);
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+  .mission-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .pill {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: 1px solid var(--border-bright);
+    color: var(--cream-dim);
+    padding: 0.4rem 1rem;
+  }
+
+  /* ECOSYSTEM */
+  #ecosystem {
+    background: #F5F0EA;
+  }
+  .ecosystem-intro {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 4rem;
+    margin-bottom: 5rem;
+    align-items: end;
+  }
+  .ecosystem-desc {
+    color: var(--cream-dim);
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+  .layers {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+  }
+  .layer {
+    background: #EDE6DC;
+    padding: 2.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.4s;
+  }
+  .layer:hover { background: #E0D5C5; }
+  .layer::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--terracotta);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .layer:hover::before { transform: scaleX(1); }
+  .layer-num {
+    font-family: var(--font-display);
+    font-size: 4rem;
+    color: rgba(107,63,42,0.12);
+    line-height: 1;
+    margin-bottom: 1.5rem;
+    transition: color 0.4s;
+  }
+  .layer:hover .layer-num { color: rgba(196,98,45,0.25); }
+  .layer-tag {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 0.5rem;
+  }
+  .layer-name {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    letter-spacing: 0.05em;
+    color: var(--sienna);
+    margin-bottom: 1rem;
+  }
+  .layer-desc {
+    font-size: 0.85rem;
+    color: var(--sandstone);
+    line-height: 1.7;
+  }
+
+  /* FLYWHEEL */
+  #flywheel {
+    background: #2C1A0E;
+    text-align: center;
+  }
+  .flywheel-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    color: #F5F0EA;
+    margin-bottom: 1rem;
+  }
+  .flywheel-sub {
+    color: rgba(245,240,234,0.45);
+    font-size: 0.9rem;
+    margin-bottom: 4rem;
+    font-family: var(--font-mono);
+    letter-spacing: 0.1em;
+  }
+  .flywheel-steps {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    flex-wrap: wrap;
+  }
+  .fw-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem 2.5rem;
+    position: relative;
+  }
+  .fw-num {
+    font-family: var(--font-display);
+    font-size: 3.5rem;
+    color: var(--sandstone);
+  }
+  .fw-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(245,240,234,0.5);
+    text-align: center;
+    max-width: 100px;
+  }
+  .fw-arrow {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    color: rgba(196,98,45,0.5);
+    padding: 0 0.5rem;
+  }
+  .flywheel-note {
+    margin-top: 3rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+  }
+  .flywheel-note::before, .flywheel-note::after {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--terracotta);
+    opacity: 0.4;
+  }
+
+  /* COMMUNITY */
+  #community {
+    background: #F5F0EA;
+  }
+  .community-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin-bottom: 4rem;
+    align-items: end;
+  }
+  .community-desc {
+    color: var(--sandstone);
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+  .creator-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(107,63,42,0.15);
+  }
+  .creator-card {
+    background: #EDE6DC;
+    padding: 2.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+  .creator-card:hover { background: #E0D5C5; }
+  .creator-avatar {
+    width: 52px; height: 52px;
+    border: 1px solid var(--terracotta);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    color: var(--terracotta);
+    letter-spacing: 0.05em;
+  }
+  .creator-handle {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--terracotta);
+    margin-bottom: 0.4rem;
+  }
+  .creator-name {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--sienna);
+    margin-bottom: 0.5rem;
+  }
+  .creator-role {
+    font-size: 0.8rem;
+    color: var(--sandstone);
+    line-height: 1.5;
+  }
+  .creator-accent {
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 60px; height: 60px;
+    border-top: 1px solid var(--terracotta);
+    border-left: 1px solid var(--terracotta);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .creator-card:hover .creator-accent { opacity: 0.4; }
+
+  /* FESTIVAL */
+  #festival {
+    background: #4A2010;
+    color: #F5F0EA;
+    position: relative;
+    overflow: hidden;
+  }
+  #festival::before {
+    content: 'THE COMMUNITY';
+    position: absolute;
+    font-family: var(--font-display);
+    font-size: 20vw;
+    color: rgba(0,0,0,0.05);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+    letter-spacing: 0.05em;
+  }
+  .festival-inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+  .festival-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(245,240,234,0.4);
+    margin-bottom: 1rem;
+  }
+  .festival-title {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 7vw, 7rem);
+    line-height: 0.88;
+    color: #F5F0EA;
+    margin-bottom: 2rem;
+  }
+  .festival-body {
+    font-size: 1rem;
+    color: rgba(245,240,234,0.65);
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+  }
+  .festival-features {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .festival-feature {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(245,240,234,0.6);
+  }
+  .festival-feature::before {
+    content: '';
+    width: 24px; height: 1px;
+    background: var(--terracotta);
+    flex-shrink: 0;
+  }
+  .festival-cta {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #F5F0EA;
+    background: var(--terracotta);
+    padding: 1rem 2.5rem;
+    text-decoration: none;
+    transition: background 0.3s;
+  }
+  .festival-cta:hover { background: var(--sienna); }
+
+  /* PAYPERPLAY */
+  #payperplay {
+    background: #EDE6DC;
+  }
+  .ppp-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+  .ppp-title {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 6vw, 6.5rem);
+    line-height: 0.88;
+    color: var(--sienna);
+    margin-bottom: 2rem;
+  }
+  .ppp-title .accent { color: var(--terracotta); }
+  .ppp-body {
+    color: var(--sandstone);
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+  .ppp-features {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border: 1px solid rgba(107,63,42,0.2);
+  }
+  .ppp-feature {
+    padding: 1.2rem 1.5rem;
+    border-bottom: 1px solid rgba(107,63,42,0.12);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    color: var(--sandstone);
+    font-family: var(--font-mono);
+    letter-spacing: 0.08em;
+    transition: background 0.3s;
+  }
+  .ppp-feature:last-child { border-bottom: none; }
+  .ppp-feature:hover { background: rgba(196,98,45,0.08); color: var(--sienna); }
+  .ppp-badge {
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    border: 1px solid rgba(196,98,45,0.35);
+    padding: 0.2rem 0.6rem;
+  }
+
+  /* FOR BRANDS */
+  #brands {
+    background: #F5F0EA;
+  }
+  .brands-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+  .brands-quote {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    line-height: 1;
+    color: var(--sienna);
+    margin-bottom: 2rem;
+  }
+  .brands-quote em {
+    font-style: normal;
+    color: var(--terracotta);
+  }
+  .brands-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .brand-point {
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 2rem 1fr;
+    gap: 1rem;
+    align-items: start;
+  }
+  .brand-point:first-child { border-top: 1px solid var(--border); }
+  .brand-point-num {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    color: var(--terracotta);
+  }
+  .brand-point-text {
+    font-size: 0.9rem;
+    color: var(--sandstone);
+    line-height: 1.7;
+  }
+  .brand-point-text strong {
+    color: var(--sienna);
+    font-weight: 700;
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+
+  /* JOIN */
+  #join {
+    background: #2C1A0E;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  #join::before {
+    content: 'CEEGEE';
+    position: absolute;
+    font-family: var(--font-display);
+    font-size: 25vw;
+    color: rgba(196,98,45,0.06);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+    letter-spacing: 0.1em;
+  }
+  .join-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .join-title {
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 8vw, 9rem);
+    line-height: 0.88;
+    color: #F5F0EA;
+    margin-bottom: 2rem;
+  }
+  .join-title span { color: var(--terracotta); }
+  .join-body {
+    color: rgba(245,240,234,0.45);
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 3rem;
+  }
+  .join-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #F5F0EA;
+    background: var(--terracotta);
+    padding: 1rem 2.5rem;
+    text-decoration: none;
+    transition: background 0.3s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--sienna); }
+  .btn-secondary {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(245,240,234,0.7);
+    border: 1px solid rgba(245,240,234,0.2);
+    padding: 1rem 2.5rem;
+    text-decoration: none;
+    transition: border-color 0.3s, color 0.3s;
+    display: inline-block;
+  }
+  .btn-secondary:hover { border-color: var(--terracotta); color: var(--terracotta); }
+  .join-swahili {
+    margin-top: 3rem;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    letter-spacing: 0.3em;
+    color: rgba(196,98,45,0.25);
+  }
+
+  /* FOOTER */
+  footer {
+    background: #EDE6DC;
+    border-top: 1px solid rgba(107,63,42,0.15);
+    padding: 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+  .footer-logo {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+  }
+  .footer-tagline {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.25rem;
+  }
+  .footer-ecosystem {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .footer-brand {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--sandstone);
+    transition: color 0.3s;
+  }
+  .footer-brand:hover { color: var(--terracotta); }
+  .footer-right {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    color: var(--sandstone);
+    text-align: right;
+  }
+
+  /* ANIMATIONS */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* FORM */
+  .join-inner { max-width: 640px; }
+  .form-tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 2.5rem;
+    border: 1px solid rgba(245,240,234,0.15);
+  }
+  .form-tab {
+    flex: 1;
+    padding: 0.85rem 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: transparent;
+    color: rgba(245,240,234,0.4);
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+  }
+  .form-tab.active {
+    background: var(--terracotta);
+    color: #F5F0EA;
+  }
+  .form-tab:not(.active):hover { color: rgba(245,240,234,0.7); }
+  .join-form { text-align: left; }
+  .join-form.hidden { display: none; }
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+  }
+  .form-group label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(245,240,234,0.45);
+  }
+  .form-group input,
+  .form-group textarea {
+    background: rgba(245,240,234,0.05);
+    border: 1px solid rgba(245,240,234,0.12);
+    color: #F5F0EA;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    padding: 0.8rem 1rem;
+    outline: none;
+    transition: border-color 0.3s;
+    width: 100%;
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(245,240,234,0.2); }
+  .form-group input:focus,
+  .form-group textarea:focus { border-color: var(--terracotta); }
+  .form-group textarea {
+    resize: vertical;
+    min-height: 110px;
+  }
+  .form-submit {
+    margin-top: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #F5F0EA;
+    background: var(--terracotta);
+    border: none;
+    padding: 1rem 2.5rem;
+    cursor: pointer;
+    transition: background 0.3s;
+    display: inline-block;
+  }
+  .form-submit:hover { background: var(--sienna); }
+  .form-success {
+    display: none;
+    margin-top: 1.2rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    color: var(--terracotta);
+  }
+  @media (max-width: 600px) {
+    .form-row { grid-template-columns: 1fr; }
+  }
+
+
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 1.5rem; }
+    #hero { padding: 0 1.5rem 4rem; }
+    #mission, .ecosystem-intro, .creator-grid,
+    .festival-inner, .ppp-grid, .brands-grid,
+    .community-header { grid-template-columns: 1fr; gap: 2.5rem; }
+    .layers { grid-template-columns: 1fr 1fr; }
+    .hero-sub { flex-direction: column; gap: 2rem; }
+    .hero-stat-row { justify-content: flex-start; }
+    .flywheel-steps { gap: 1rem; }
+    .fw-arrow { display: none; }
+    footer { flex-direction: column; align-items: flex-start; }
+    .footer-right { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">CG</div>
+  <ul class="nav-links">
+    <li><a href="#mission">Mission</a></li>
+    <li><a href="#ecosystem">Ecosystem</a></li>
+    <li><a href="#community">Community</a></li>
+    <li><a href="#festival">Festival</a></li>
+    <li><a href="#payperplay">PayPerPlay</a></li>
+  </ul>
+  <a href="#join" class="nav-cta">Join the Movement</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <!-- Script identity — chakulagang logo aesthetic -->
+  <div class="hero-script">CeeGee</div>
+  <div class="hero-identity">
+    <div class="hero-identity-line"></div>
+    <div class="hero-identity-script">CeeGee</div>
+    <div class="hero-identity-sub">East Africa's Cultural Infrastructure</div>
+    <div class="hero-identity-line"></div>
+  </div>
+  <div class="hero-tag">East Africa's Cultural Infrastructure</div>
+  <h1 class="hero-title">
+    <span class="outline">CULTURE</span><br>
+    IS THE<br>
+    <span class="gold">ECONOMY.</span>
+  </h1>
+  <div class="hero-sub">
+    <p class="hero-desc">
+      CeeGee builds the system that transforms East African youth culture from fragmented creative output into structured, scalable economic power.
+    </p>
+    <div class="hero-stat-row">
+      <div class="hero-stat">
+        <div class="hero-stat-num">4</div>
+        <div class="hero-stat-label">Ecosystem Layers</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">∞</div>
+        <div class="hero-stat-label">Cultural Flywheel</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">1</div>
+        <div class="hero-stat-label">Movement</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span class="scroll-text">Scroll</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track" id="marqueeTrack">
+    <div class="marquee-item"><span class="dot"></span> Chakula Gang <span class="dot"></span> PayPerPlay <span class="dot"></span> The Community <span class="dot"></span> Wabunifu <span class="dot"></span> Volkano Films <span class="dot"></span> CICI Africa <span class="dot"></span> Sanaa Circle <span class="dot"></span> Nu.Gvt <span class="dot"></span> East Africa <span class="dot"></span> Culture Is Currency <span class="dot"></span> Chakula Gang <span class="dot"></span> PayPerPlay <span class="dot"></span> The Community <span class="dot"></span> Wabunifu <span class="dot"></span> Volkano Films <span class="dot"></span> CICI Africa <span class="dot"></span> Sanaa Circle <span class="dot"></span> Nu.Gvt <span class="dot"></span> East Africa <span class="dot"></span> Culture Is Currency</div>
+  </div>
+</div>
+
+<!-- MISSION -->
+<section id="mission">
+  <div class="fade-in">
+    <div class="section-label">Our Mission</div>
+    <blockquote class="mission-quote">
+      Youth culture is <span class="highlight">powerful.</span><br>
+      It just needs a<br>
+      <span class="highlight">system.</span>
+    </blockquote>
+  </div>
+  <div class="fade-in">
+    <p class="mission-body">
+      East African youth culture is one of the fastest-growing creative forces on the continent. But creators are under-monetized, structurally unorganized, and disconnected from the brands and systems that could sustain them long-term.
+    </p>
+    <p class="mission-body">
+      CeeGee doesn't run campaigns. We don't build agencies. We build infrastructure — a living ecosystem where creators own their narrative, brands find authentic relevance, and culture becomes commerce.
+    </p>
+    <div class="mission-pills">
+      <span class="pill">Creator Ownership</span>
+      <span class="pill">Authentic Culture</span>
+      <span class="pill">Scalable Systems</span>
+      <span class="pill">Long-term Value</span>
+      <span class="pill">East Africa First</span>
+    </div>
+  </div>
+</section>
+
+<!-- ECOSYSTEM -->
+<section id="ecosystem">
+  <div class="ecosystem-intro fade-in">
+    <div>
+      <div class="section-label">The Ecosystem</div>
+      <h2 class="section-title">FOUR<br>LAYERS.<br>ONE<br>SYSTEM.</h2>
+    </div>
+    <p class="ecosystem-desc">
+      CeeGee operates across four interconnected layers. Each one feeds the next — creating a self-reinforcing loop of culture, community, experience, and monetization. Nothing is siloed. Everything compounds.
+    </p>
+  </div>
+  <div class="layers fade-in">
+    <div class="layer">
+      <div class="layer-num">01</div>
+      <div class="layer-tag">Infrastructure</div>
+      <div class="layer-name">CeeGee</div>
+      <p class="layer-desc">The parent system. Designs partnerships, monetization frameworks, and the structural architecture that holds the entire ecosystem together.</p>
+    </div>
+    <div class="layer">
+      <div class="layer-num">02</div>
+      <div class="layer-tag">Community</div>
+      <div class="layer-name">Chakula Gang</div>
+      <p class="layer-desc">The creator network. A curated gang of artists, filmmakers, athletes, and cultural voices who generate the content and influence that powers everything.</p>
+    </div>
+    <div class="layer">
+      <div class="layer-num">03</div>
+      <div class="layer-tag">Experience</div>
+      <div class="layer-name">The Community</div>
+      <p class="layer-desc">The physical convergence point. A flagship multi-day cultural festival where media is produced, brands integrate, and the community activates together.</p>
+    </div>
+    <div class="layer">
+      <div class="layer-num">04</div>
+      <div class="layer-tag">Monetization</div>
+      <div class="layer-name">PayPerPlay</div>
+      <p class="layer-desc">The digital engine. A platform enabling creators to monetize directly through premium content, giving the community long-term economic ownership.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FLYWHEEL -->
+<section id="flywheel">
+  <div class="section-label" style="justify-content:center;">The Flywheel</div>
+  <h2 class="flywheel-title">HOW IT COMPOUNDS</h2>
+  <p class="flywheel-sub">A continuous cultural and commercial cycle</p>
+  <div class="flywheel-steps fade-in">
+    <div class="fw-step">
+      <div class="fw-num">01</div>
+      <div class="fw-label">Media Builds Audience</div>
+    </div>
+    <div class="fw-arrow">→</div>
+    <div class="fw-step">
+      <div class="fw-num">02</div>
+      <div class="fw-label">Audience Builds Leverage</div>
+    </div>
+    <div class="fw-arrow">→</div>
+    <div class="fw-step">
+      <div class="fw-num">03</div>
+      <div class="fw-label">Leverage Attracts Brands</div>
+    </div>
+    <div class="fw-arrow">→</div>
+    <div class="fw-step">
+      <div class="fw-num">04</div>
+      <div class="fw-label">Brands Fund Experiences</div>
+    </div>
+    <div class="fw-arrow">→</div>
+    <div class="fw-step">
+      <div class="fw-num">05</div>
+      <div class="fw-label">Experiences Generate Media</div>
+    </div>
+  </div>
+  <div class="flywheel-note">Repeat. Forever.</div>
+</section>
+
+<!-- COMMUNITY -->
+<section id="community">
+  <div class="community-header">
+    <div class="fade-in">
+      <div class="section-label">The Gang</div>
+      <h2 class="section-title">THE<br>CREATORS<br>RUNNING<br>THIS.</h2>
+    </div>
+    <p class="community-desc fade-in">
+      Chakula Gang is not a brand. It's a community of East Africa's most compelling creative voices — filmmakers, designers, artists, and cultural architects who are building something real together. This is the gang.
+    </p>
+  </div>
+  <div class="creator-grid fade-in">
+    <div class="creator-card">
+      <div class="creator-avatar">CG</div>
+      <div class="creator-handle">@chakulagang</div>
+      <div class="creator-name">Chakula Gang</div>
+      <div class="creator-role">The community hub. Where East African food culture meets creative expression. The heartbeat of the entire ecosystem.</div>
+      <div class="creator-accent"></div>
+    </div>
+    <div class="creator-card">
+      <div class="creator-avatar">WX</div>
+      <div class="creator-handle">@wabunifu.xl</div>
+      <div class="creator-name">Wabunifu XL</div>
+      <div class="creator-role">Creative innovators. "Wabunifu" — creatives in Swahili. Pushing design, art, and visual identity to new heights.</div>
+      <div class="creator-accent"></div>
+    </div>
+    <div class="creator-card">
+      <div class="creator-avatar">VF</div>
+      <div class="creator-handle">@volkanofilms</div>
+      <div class="creator-name">Volkano Films</div>
+      <div class="creator-role">Film and video production. Capturing the raw energy of East African culture through a cinematic lens that demands attention.</div>
+      <div class="creator-accent"></div>
+    </div>
+    <div class="creator-card">
+      <div class="creator-avatar">CA</div>
+      <div class="creator-handle">@ciciafrica_creatives</div>
+      <div class="creator-name">CICI Africa Creatives</div>
+      <div class="creator-role">Pan-African creative agency energy. Connecting the culture across the continent with bold, original content.</div>
+      <div class="creator-accent"></div>
+    </div>
+    <div class="creator-card">
+      <div class="creator-avatar">SC</div>
+      <div class="creator-handle">@sanaacircle</div>
+      <div class="creator-name">Sanaa Circle</div>
+      <div class="creator-role">"Sanaa" means art in Swahili. A circle of artistic voices shaping culture, aesthetics, and creative direction in East Africa.</div>
+      <div class="creator-accent"></div>
+    </div>
+    <div class="creator-card">
+      <div class="creator-avatar">NG</div>
+      <div class="creator-handle">@nu.gvt</div>
+      <div class="creator-name">Nu.Gvt</div>
+      <div class="creator-role">The new government of East African youth culture. Street, style, and cultural authority — setting the tone for a generation.</div>
+      <div class="creator-accent"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FESTIVAL -->
+<section id="festival">
+  <div class="festival-inner">
+    <div class="fade-in">
+      <div class="festival-label">Layer 03 — Experience</div>
+      <h2 class="festival-title">THE<br>COMMUNITY<br>FESTIVAL</h2>
+      <p class="festival-body">
+        The flagship physical activation of the entire CeeGee ecosystem. A multi-day cultural experience where creators, brands, fans, and culture converge. Not a concert. Not a conference. Something new.
+      </p>
+      <a href="#join" class="festival-cta">Get Notified</a>
+    </div>
+    <div class="festival-features fade-in">
+      <div class="festival-feature">Artists & Filmmakers</div>
+      <div class="festival-feature">Brand Integration Experiences</div>
+      <div class="festival-feature">Live Content Production</div>
+      <div class="festival-feature">PayPerPlay Monetizable Assets</div>
+      <div class="festival-feature">Community Activation</div>
+      <div class="festival-feature">Cultural Documentation</div>
+    </div>
+  </div>
+</section>
+
+<!-- PAYPERPLAY -->
+<section id="payperplay">
+  <div class="ppp-grid">
+    <div class="fade-in">
+      <div class="section-label">Layer 04 — Monetization</div>
+      <h2 class="ppp-title">PAY<br><span class="accent">PER</span><br>PLAY.</h2>
+      <p class="ppp-body">
+        The digital platform that closes the loop. Creators earn directly from the content they produce — premium videos, exclusive drops, gated community access. Ownership, finally, in the hands of the creators.
+      </p>
+      <a href="#join" class="btn-primary">Join the Waitlist</a>
+    </div>
+    <div class="ppp-features fade-in">
+      <div class="ppp-feature">
+        <span>Premium Content Access</span>
+        <span class="ppp-badge">Core</span>
+      </div>
+      <div class="ppp-feature">
+        <span>Direct Creator Payments</span>
+        <span class="ppp-badge">Core</span>
+      </div>
+      <div class="ppp-feature">
+        <span>Exclusive Community Drops</span>
+        <span class="ppp-badge">Feature</span>
+      </div>
+      <div class="ppp-feature">
+        <span>Festival Content Archive</span>
+        <span class="ppp-badge">Feature</span>
+      </div>
+      <div class="ppp-feature">
+        <span>Brand Collaboration Marketplace</span>
+        <span class="ppp-badge">Coming</span>
+      </div>
+      <div class="ppp-feature">
+        <span>Revenue Share for Creators</span>
+        <span class="ppp-badge">Core</span>
+      </div>
+      <div class="ppp-feature">
+        <span>IP & Format Licensing</span>
+        <span class="ppp-badge">Coming</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOR BRANDS -->
+<section id="brands">
+  <div class="brands-grid">
+    <div class="fade-in">
+      <div class="section-label">For Brands</div>
+      <h2 class="brands-quote">
+        We don't do<br><em>ads.</em><br>We do<br><em>culture.</em>
+      </h2>
+    </div>
+    <div class="brands-list fade-in">
+      <div class="brand-point">
+        <span class="brand-point-num">01</span>
+        <div class="brand-point-text">
+          <strong>Authentic Cultural Integration</strong>
+          Not a logo on a banner. Your brand lives inside the culture — woven into content, community, and experience in a way that resonates for years, not weeks.
+        </div>
+      </div>
+      <div class="brand-point">
+        <span class="brand-point-num">02</span>
+        <div class="brand-point-text">
+          <strong>Direct Youth Community Access</strong>
+          Skip the algorithm. Reach East Africa's most engaged creative youth through the voices they already trust and the spaces they already inhabit.
+        </div>
+      </div>
+      <div class="brand-point">
+        <span class="brand-point-num">03</span>
+        <div class="brand-point-text">
+          <strong>Long-term Relevance & Positioning</strong>
+          CeeGee builds systems, not campaigns. Brand partnerships are structural — they compound in value over time alongside the ecosystem itself.
+        </div>
+      </div>
+      <div class="brand-point">
+        <span class="brand-point-num">04</span>
+        <div class="brand-point-text">
+          <strong>High-value Content Creation</strong>
+          Every experience generates premium, monetizable content. Your brand is part of the story — documented, distributed, and archived on PayPerPlay.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOIN -->
+<section id="join">
+  <div class="join-inner">
+    <div class="section-label" style="justify-content:center;">Join the Movement</div>
+    <h2 class="join-title">BE<br>PART OF<br><span>WHAT'S</span><br>NEXT.</h2>
+    <p class="join-body">
+      Whether you're a creator looking for a home, a brand ready to do culture right, or someone who just wants to be part of something real — CeeGee is building for you.
+    </p>
+
+    <!-- Tab switcher -->
+    <div class="form-tabs">
+      <button class="form-tab active" onclick="switchTab('creator')">Join as a Creator</button>
+      <button class="form-tab" onclick="switchTab('brand')">Partner as a Brand</button>
+    </div>
+
+    <!-- Creator Form -->
+    <div class="join-form" id="form-creator">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="e.g. Amani Kariuki">
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="you@example.com">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>What do you create?</label>
+        <input type="text" placeholder="e.g. Film, Photography, Music, Design...">
+      </div>
+      <div class="form-group">
+        <label>Your Instagram or Portfolio</label>
+        <input type="text" placeholder="@handle or link">
+      </div>
+      <div class="form-group">
+        <label>Tell us about yourself</label>
+        <textarea placeholder="Who are you, what are you building, and why does CeeGee feel like home?"></textarea>
+      </div>
+      <button class="form-submit" onclick="submitForm(this)">Send It →</button>
+      <div class="form-success" id="success-creator">🔥 We got you. We'll be in touch soon.</div>
+    </div>
+
+    <!-- Brand Form -->
+    <div class="join-form hidden" id="form-brand">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Contact Name</label>
+          <input type="text" placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="you@brand.com">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Brand / Company Name</label>
+        <input type="text" placeholder="e.g. Tusker, Safaricom, Nike...">
+      </div>
+      <div class="form-group">
+        <label>What are you looking for?</label>
+        <input type="text" placeholder="e.g. Festival partnership, content integration, community access...">
+      </div>
+      <div class="form-group">
+        <label>Tell us more</label>
+        <textarea placeholder="What's your brand about and how do you see yourself fitting into the culture?"></textarea>
+      </div>
+      <button class="form-submit" onclick="submitForm(this)">Send It →</button>
+      <div class="form-success" id="success-brand">🤝 Received. Let's build something real.</div>
+    </div>
+
+    <div class="join-swahili">CHAKULA · SANAA · UBUNIFU</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">CeeGee</div>
+    <div class="footer-tagline">East Africa's Cultural Infrastructure</div>
+  </div>
+  <div class="footer-ecosystem">
+    <span class="footer-brand">Chakula Gang</span>
+    <span class="footer-brand">The Community</span>
+    <span class="footer-brand">PayPerPlay</span>
+    <span class="footer-brand">Wabunifu XL</span>
+    <span class="footer-brand">Volkano Films</span>
+    <span class="footer-brand">CICI Africa</span>
+    <span class="footer-brand">Sanaa Circle</span>
+    <span class="footer-brand">Nu.Gvt</span>
+  </div>
+  <div class="footer-right">
+    <div>Culture · Commerce · Community</div>
+    <div style="margin-top:0.5rem; font-size:0.6rem;">© 2026 CeeGee. East Africa.</div>
+  </div>
+</footer>
+
+<script>
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+
+  function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'translate(-50%,-50%) scale(2.5)';
+      ring.style.opacity = '0';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+      ring.style.opacity = '0.5';
+    });
+  });
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  function switchTab(type) {
+    document.querySelectorAll('.form-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.join-form').forEach(f => f.classList.add('hidden'));
+    document.querySelector(`#form-${type}`).classList.remove('hidden');
+    event.target.classList.add('active');
+  }
+
+  function submitForm(btn) {
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.style.display = 'none';
+      const formId = btn.closest('.join-form').id;
+      const successId = formId.replace('form-', 'success-');
+      document.getElementById(successId).style.display = 'block';
+    }, 1200);
+  }
+</script>
+</body>
+</html>
